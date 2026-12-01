@@ -1,1 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 800"><defs><linearGradient id="b" x2="1"><stop stop-color="#193456"/><stop offset=".5" stop-color="#5c9ac5"/><stop offset="1" stop-color="#102540"/></linearGradient></defs><path fill="#071325" d="M60 770V340l60-60 30-120 80-80 80 80 30 120 60 60v430Z"/><path fill="url(#b)" stroke="#9bd7ff" stroke-width="3" d="M150 770V210l80-80 80 80v560Z"/><path fill="#b9e5ff" fill-opacity=".35" d="M175 250h35v90h-35zm65 0h35v90h-35zm-65 135h35v90h-35zm65 0h35v90h-35zm-65 135h35v90h-35zm65 0h35v90h-35zm-65 135h35v90h-35zm65 0h35v90h-35z"/><path fill="#e6c17a" d="M220 700h60v70h-60z"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 400" width="120" height="400">
+  <!-- PLACEHOLDER TOWER. Replace with your own 3D building PNG (see BUILDING_IMAGE in scripts/scene.js). -->
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7fb8ff"/><stop offset=".5" stop-color="#e9f4ff"/><stop offset="1" stop-color="#4c78c9"/></linearGradient>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+    <pattern id="w" width="8" height="10" patternUnits="userSpaceOnUse"><rect width="8" height="10" fill="none"/><rect x="1.5" y="2" width="5" height="6" fill="#0c2455" opacity=".55"/></pattern>
+  </defs>
+  <path d="M60 4 L64 60 L64 70 L60 4Z" fill="#fff"/>
+  <rect x="52" y="60" width="16" height="30" fill="url(#g)"/>
+  <rect x="38" y="88" width="44" height="90" fill="url(#g)"/>
+  <rect x="26" y="176" width="68" height="120" fill="url(#g)"/>
+  <rect x="14" y="294" width="92" height="106" fill="url(#g)"/>
+  <rect x="38" y="88" width="44" height="90" fill="url(#w)"/>
+  <rect x="26" y="176" width="68" height="120" fill="url(#w)"/>
+  <rect x="14" y="294" width="92" height="106" fill="url(#w)"/>
+  <rect x="38" y="88" width="14" height="312" fill="url(#s)" opacity=".5"/>
+</svg>
