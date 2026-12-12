@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>File check</title>
+<style>body{font:17px/1.5 system-ui,sans-serif;background:#0b1020;color:#eee;margin:0;padding:18px}h1{font-size:22px}
+.r{padding:8px 10px;margin:6px 0;border-radius:8px;background:#1a2140;word-break:break-all}.ok{border-left:6px solid #3ecf6e}.bad{border-left:6px solid #ff5a5a}.warn{border-left:6px solid #ffb84d}#sum{font-size:19px;margin:12px 0;font-weight:600}</style></head><body>
+<h1>Mazien Archie, The Giant: file check</h1><div id="sum">Checking…</div><div id="out"></div>
+<script>
+var FILES=["index.html","style.css","universe.js","world.js","scene.js","africa-land.webp","africa-back.webp","africa-front.webp","archie-full.webp","building.png","frame-0.webp","frame-1.webp","frame-2.webp","frame-3.webp","frame-4.webp","frame-5.webp"];
+var out=document.getElementById("out"),sum=document.getElementById("sum"),bad=0,done=0;
+function ex(u){return fetch(u+"?v="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok;}).catch(function(){return false;});}
+function row(c,t){var d=document.createElement("div");d.className="r "+c;d.textContent=t;out.appendChild(d);}
+FILES.forEach(function(f){ex(f).then(function(ok){
+ if(ok){row("ok","OK  "+f);finish();return;}
+ var flat=f.split("/").pop();
+ ex(flat).then(function(ok2){ bad++;
+  row(ok2?"warn":"bad",(ok2?"WRONG PLACE: "+f+" is sitting loose in the main folder. Move it into: "+f.replace(flat,"")
+   :"MISSING: "+f+"  (upload it to the folder: "+(f.indexOf("/")<0?"main folder":f.replace(flat,""))+")"));finish();});
+});});
+function finish(){done++;if(done<FILES.length)return;sum.textContent=bad?bad+" file(s) are not where they should be. See the red and orange lines.":"All files are in the right place.";}
+</script></body></html>
