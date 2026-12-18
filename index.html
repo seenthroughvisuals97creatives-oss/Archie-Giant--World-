@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rising Giants</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="intro.css">
+</head>
+<body>
+  <div id="sky" aria-hidden="true"></div>
+  <canvas id="stars" aria-hidden="true"></canvas>
+
+  <main id="stage" aria-label="A world seen from space">
+    <div id="camera">
+      <div id="world">
+        <div class="globe" aria-hidden="true"></div>
+        <canvas id="globe" aria-hidden="true"></canvas>
+        <div class="atmosphere" aria-hidden="true"></div>
+
+        <!-- #flip turns over like a page: front = Africa and you, back = the community -->
+        <div id="flip">
+          <div id="africa">
+            <img class="layer land" src="africa-land.webp" alt="" decoding="async">
+            <!-- the pictures of you rising are added here by scene.js -->
+            <div class="over"><img class="figure" src="archie-full.webp" alt="Mazien Archie, standing inside Africa" decoding="async"></div>
+          </div>
+          <div id="city">
+            <canvas id="cityCanvas" aria-hidden="true"></canvas>
+            <a id="gate" href="#" aria-label="Enter the Pure Love Network of States"><span class="ring"></span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+    <canvas id="dust" aria-hidden="true"></canvas>
+    <div id="fire" aria-hidden="true"></div>
+    <div id="glow" aria-hidden="true"></div>
+    <div id="names" aria-live="polite"><small>ARCHIE GIANT</small><b>RISING GIANTS</b><i>From the Heart of Pure Love</i></div>
+    <p id="caption" aria-live="polite"></p>
+  </main>
+
+  <!-- THE ENTRANCE: curtains, title, lights and bubbles (see intro.css and intro.js) -->
+  <div id="intro">
+    <div class="floor"></div><div class="beam a"></div><div class="beam b"></div>
+    <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+    <div class="panel l"></div><div class="panel r"></div><div class="seam"></div>
+    <img class="valance" src="valance.png" alt="">
+    <div class="logo" role="img" aria-label="Rising Giants"><span>RISING</span><span>GIANTS</span>
+      <svg viewBox="0 0 300 30" aria-hidden="true"><path d="M8 8 Q150 34 292 8" fill="none" stroke="#2b1204" stroke-width="20" stroke-linecap="round"/><path d="M8 8 Q150 34 292 8" fill="none" stroke="#f6cf70" stroke-width="9" stroke-linecap="round"/></svg></div>
+    <button id="begin" type="button" aria-label="Tap to begin"><span class="orb"></span><span class="txt">TAP TO BEGIN</span></button>
+  </div>
+
+  <button id="replay" type="button" hidden>Watch again</button>
+  <button id="skip" type="button">Skip</button>
+
+  <script src="universe.js" defer></script>
+  <script src="world.js" defer></script>
+  <script src="city.js" defer></script>
+  <script src="scene.js" defer></script>
+  <script src="intro.js" defer></script>
+</body>
+</html>
