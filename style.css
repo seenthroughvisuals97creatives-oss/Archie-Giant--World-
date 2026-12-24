@@ -1,0 +1,85 @@
+/* ===============================================================
+   FILE: style.css  =  HOW THE WORLD LOOKS (planet, Africa, the turn, the city, names).
+   The entrance (curtains, title, lights) is in intro.css. The movement is in scene.js.
+   =============================================================== */
+:root { --space: #04050f; --text: #f3f1ea; --gold: #f6cf70; }
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; background: var(--space); color: var(--text);
+  font-family: "Nunito Sans", system-ui, sans-serif; overflow: hidden; }
+#sky { position: fixed; inset: 0; background: radial-gradient(ellipse at 50% 60%, rgba(60,80,170,.28), transparent 65%);
+  animation: breathe 9s ease-in-out infinite alternate; }
+@keyframes breathe { from { opacity: .35; transform: scale(1); } to { opacity: 1; transform: scale(1.12); } }
+#stars { position: fixed; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 3s ease; }
+body.stars #stars { opacity: 1; }
+
+#stage { position: fixed; inset: 0; display: grid; place-items: center; }
+#camera { position: relative; width: min(92vw, 78vh); aspect-ratio: 1; transform-origin: 50% 50%; will-change: transform; }
+#world { position: absolute; inset: 0; opacity: 0; perspective: 1400px; }
+
+.globe { position: absolute; inset: 6%; border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 28%, rgba(255,255,255,.30), rgba(255,255,255,0) 38%),
+    radial-gradient(circle at 50% 50%, #2f7fb8 0%, #1d5d96 45%, #0d2f63 78%, #050c25 100%);
+  box-shadow: inset -40px -30px 80px rgba(0,0,10,.75), 0 0 80px rgba(70,140,255,.25); }
+#globe { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.atmosphere { position: absolute; inset: 4.5%; border-radius: 50%;
+  box-shadow: 0 0 40px 6px rgba(120,190,255,.28), inset 0 0 40px rgba(150,210,255,.18); pointer-events: none; }
+
+/* THE TURN: #flip is the Africa picture's box. It turns over; Africa is the front, the city is the back. */
+#flip { position: absolute; left: 21%; top: 21%; width: 58%; aspect-ratio: 1000 / 1057; transform-style: preserve-3d; }
+#africa, #back { position: absolute; inset: 0; -webkit-backface-visibility: hidden; backface-visibility: hidden; }
+#back { transform: rotateY(180deg); }
+#back .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+#city { position: absolute; inset: 0; transform-origin: 49.8% 79.7%; transform: translate(-11.6%, -43.7%) scale(0.2); pointer-events: none; }
+#city.live { pointer-events: auto; }
+#cityCanvas { position: absolute; left: -20%; top: -23.6%; width: 140%; height: 141.9%; opacity: 0; }
+
+/* AFRICA */
+#africa .layer { position: absolute; inset: 0; width: 100%; height: 100%; }
+#africa .land { opacity: 0; filter: drop-shadow(0 0 14px rgba(255,220,130,.8)); }
+#africa .land.pulse { animation: glow 2.4s ease-in-out infinite; }
+@keyframes glow { 0%,100% { filter: drop-shadow(0 0 10px rgba(255,210,110,.7)) brightness(1); } 50% { filter: drop-shadow(0 0 34px rgba(255,190,80,1)) brightness(1.18); } }
+#africa .frame { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+#fire { position: fixed; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(circle at 50% 50%, rgba(255,150,40,.0) 20%, rgba(255,90,20,.45) 62%, rgba(200,30,10,.6) 100%); }
+#glow { position: fixed; inset: 0; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(circle at 50% 55%, rgba(255,214,130,.55), rgba(255,190,90,.18) 45%, transparent 75%); }
+
+/* "over" is a big invisible window around Africa, so you can rise above it. scene.js sizes it and places you inside it. */
+#africa .over { position: absolute; left: -50%; top: -150%; width: 200%; height: 250%; opacity: 0; pointer-events: none; }
+#africa .figure { position: absolute; height: auto; will-change: transform; transform-origin: 50% 45%; }
+
+/* THE COMMUNITY (the back of the turn) */
+#gate { position: absolute; left: 44.5%; top: 76.3%; width: 10.6%; height: 6.8%; display: block; border-radius: 40% / 30%;
+  opacity: 0; transition: opacity 1.4s ease; -webkit-tap-highlight-color: transparent; }
+#gate::before { content: ""; position: absolute; inset: -60% -50%; }
+#gate .ring { position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 rgba(246,207,112,.8); animation: ping 2.4s ease-out infinite; }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(246,207,112,.8); } 100% { box-shadow: 0 0 0 26px rgba(246,207,112,0); } }
+#gate.on { opacity: 1; cursor: pointer; }
+
+#dust { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+
+/* NAMES: same chunky style as the title, in gold */
+#names { position: fixed; left: 0; right: 0; top: 7vh; text-align: center; pointer-events: none; opacity: 0; transition: opacity 1.6s ease;
+  font-family: "Baloo 2", "Arial Rounded MT Bold", system-ui, sans-serif; font-weight: 800; padding: 0 16px; }
+#names.on { opacity: 1; }
+#names small { display: block; font-size: clamp(12px, 3.4vw, 18px); letter-spacing: .4em; text-indent: .4em; color: var(--gold);
+  -webkit-text-stroke: .22em #2b1204; paint-order: stroke fill; }
+#names b { display: block; font-size: clamp(34px, 10.5vw, 66px); line-height: 1; color: var(--gold); letter-spacing: .02em;
+  -webkit-text-stroke: .14em #2b1204; paint-order: stroke fill; text-shadow: 0 .05em 0 #6b3d0a, 0 .1em 0 #4a2a08, 0 .2em .22em rgba(0,0,0,.6), 0 0 .6em rgba(246,207,112,.35); }
+#names i { display: block; font-family: "Marcellus", Georgia, serif; font-weight: 400; font-style: normal; font-size: clamp(11px, 3vw, 15px);
+  letter-spacing: .2em; color: #e6d3a6; margin-top: .4em; text-shadow: 0 2px 10px rgba(0,0,0,.8); }
+
+#caption { position: fixed; left: 0; right: 0; top: 11vh; margin: 0; padding: 0 24px; text-align: center;
+  font-family: "Baloo 2", "Arial Rounded MT Bold", system-ui, sans-serif; font-weight: 800; color: var(--gold); font-size: clamp(1.5rem, 6vw, 2.4rem); letter-spacing: .03em;
+  -webkit-text-stroke: .14em #2b1204; paint-order: stroke fill; text-shadow: 0 .06em 0 #5a3308, 0 .16em .2em rgba(0,0,0,.55);
+  opacity: 0; transition: opacity 1.2s ease; }
+#caption.on { opacity: 1; }
+
+button { font: inherit; color: var(--text); background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.28);
+  border-radius: 999px; padding: 10px 20px; cursor: pointer; backdrop-filter: blur(6px); }
+button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+#skip { position: fixed; top: 16px; right: 16px; font-size: .85rem; opacity: .75; z-index: 80; }
+#replay { position: fixed; bottom: 3.5vh; left: 50%; transform: translateX(-50%); z-index: 80; }
+
+@media (prefers-reduced-motion: reduce) { #camera, #africa .figure, #sky { transition: none !important; animation: none !important; } }
